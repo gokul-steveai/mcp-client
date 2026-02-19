@@ -153,8 +153,7 @@ async def main():
         # Check if we have a valid API key to continue
         api_key = os.getenv("GEMINI_API_KEY")
         if not api_key:
-            print("\nNo GEMINI_API_KEY found. To query these tools with Claude, set your API key:")
-            print("  export GEMINI_API_KEY=your-api-key-here")
+            print("\nNo GEMINI_API_KEY found. To query these tools with gemeni, set your API key:")
             return
         
         await client.chat_loop()
