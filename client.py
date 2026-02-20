@@ -6,7 +6,6 @@ from mcp.client.stdio import stdio_client
 from google.genai import types, Client
 from dotenv import load_dotenv
 import os
-import json
 
 load_dotenv()
 
@@ -23,6 +22,7 @@ class MCPClient:
     @property
     def client(self) -> Client:
         """Lazy-initialize GEMINI client when needed"""
+        
         if self._client is None:
             self._client = Client(api_key=os.getenv("GEMINI_API_KEY"))
         return self._client
@@ -59,6 +59,7 @@ class MCPClient:
         
     async def process_query(self, query: str) -> str:
         """Process a query using Claude and available tools"""
+        
         mcp_tools = await self.session.list_tools()
 
         tools = [
@@ -119,6 +120,7 @@ class MCPClient:
     
     async def chat_loop(self):
         """Run an interactive chat loop"""
+        
         print("\nMCP Client Started!")
         print("Type your queries or 'quit' to exit.")
 
@@ -152,6 +154,7 @@ async def main():
         
         # Check if we have a valid API key to continue
         api_key = os.getenv("GEMINI_API_KEY")
+        
         if not api_key:
             print("\nNo GEMINI_API_KEY found. To query these tools with gemeni, set your API key:")
             return
